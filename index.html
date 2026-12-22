@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090710">
+<title>SAEED.exe | Birthday Edition</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+ --bg:#090710;
+ --purple:#a855f7;
+ --gold:#e8c477;
+ --white:#f5efff;
+}
+
+body{
+ background:var(--bg);
+ color:var(--white);
+ font-family:'Cairo',sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ background:
+ radial-gradient(ellipse at 20% 20%,#6d28d933,transparent 45%),
+ radial-gradient(ellipse at 80% 80%,#a855f722,transparent 45%);
+ z-index:-1;
+}
+
+canvas{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+ z-index:0;
+}
+
+.container{
+ position:relative;
+ z-index:2;
+ width:min(92%,650px);
+ margin:auto;
+ padding:55px 0 35px;
+ text-align:center;
+}
+
+.logo{
+ font-family:'Orbitron',sans-serif;
+ color:var(--purple);
+ letter-spacing:3px;
+ font-size:13px;
+ text-shadow:0 0 15px var(--purple);
+}
+
+.line{
+ height:1px;
+ width:80%;
+ margin:25px auto;
+ background:linear-gradient(90deg,transparent,var(--purple),var(--gold),transparent);
+}
+
+.tag{
+ color:var(--gold);
+ font-size:12px;
+ letter-spacing:3px;
+}
+
+h1{
+ font-family:'Orbitron',sans-serif;
+ font-size:clamp(36px,10vw,65px);
+ margin:22px 0 10px;
+ background:linear-gradient(120deg,#fff,#c084fc,#e8c477);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+ filter:drop-shadow(0 0 18px #a855f755);
+}
+
+.subtitle{
+ color:#aaa0b9;
+ font-size:14px;
+}
+
+.glow{
+ color:var(--gold);
+ text-shadow:0 0 15px #e8c47777;
+}
+
+.status{
+ margin:35px auto 25px;
+ border:1px solid #a855f744;
+ background:#a855f70c;
+ border-radius:12px;
+ padding:15px;
+ text-align:left;
+ direction:ltr;
+ font-family:monospace;
+ font-size:12px;
+ line-height:2;
+ color:#c6a5e8;
+}
+
+.status span{color:#75e6a1}
+
+.main-btn{
+ border:1px solid var(--purple);
+ color:white;
+ background:linear-gradient(135deg,#7e22ce,#4c1d95);
+ padding:16px 35px;
+ border-radius:12px;
+ font-family:'Cairo',sans-serif;
+ font-weight:800;
+ font-size:15px;
+ cursor:pointer;
+ box-shadow:0 0 25px #9333ea44;
+ transition:.3s;
+}
+
+.main-btn:hover{
+ transform:translateY(-3px);
+ box-shadow:0 0 35px #9333ea88;
+}
+
+.gift{
+ margin-top:40px;
+ padding:30px 20px;
+ border:1px solid #a855f755;
+ border-radius:20px;
+ background:linear-gradient(145deg,#171020dd,#0d0a15ee);
+ box-shadow:0 0 40px #7e22ce18;
+ display:none;
+ animation:appear .9s ease;
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.gift-icon{
+ font-size:55px;
+ margin:15px;
+ animation:float 2s infinite ease-in-out;
+}
+
+@keyframes float{
+ 50%{transform:translateY(-10px)}
+}
+
+.gift h2{
+ color:var(--gold);
+ font-size:25px;
+ margin-bottom:10px;
+}
+
+.gift p{
+ color:#b8abc8;
+ font-size:13px;
+}
+
+.letter-btn{
+ margin-top:25px;
+ background:#21142d;
+ border:1px solid #a855f7;
+ padding:13px 25px;
+ color:#e8c477;
+ border-radius:10px;
+ font-family:inherit;
+ cursor:pointer;
+ font-weight:bold;
+}
+
+.letter{
+ display:none;
+ text-align:right;
+ margin-top:25px;
+ padding:24px 19px;
+ border:1px solid #e8c47766;
+ border-radius:15px;
+ background:linear-gradient(145deg,#17101e,#100d17);
+ animation:appear 1s ease;
+}
+
+.letter-title{
+ text-align:center;
+ color:var(--gold);
+ font-size:20px;
+ margin-bottom:22px;
+}
+
+.message{
+ white-space:pre-wrap;
+ line-height:2.3;
+ font-size:15px;
+ color:#eee3fa;
+}
+
+.signature{
+ text-align:center;
+ color:var(--gold);
+ font-size:21px;
+ font-weight:900;
+ margin-top:27px;
+ text-shadow:0 0 15px #e8c47744;
+}
+
+.footer{
+ margin-top:40px;
+ color:#62576e;
+ font-size:11px;
+}
+
+.heart{
+ position:fixed;
+ pointer-events:none;
+ z-index:5;
+ animation:rise 2s ease forwards;
+}
+
+@keyframes rise{
+ to{
+ transform:translateY(-150px) rotate(30deg);
+ opacity:0;
+ }
+}
+
+.hidden{display:none!important}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="container">
+
+<div class="logo">SYSTEM // SAEED.exe</div>
+
+<div class="line"></div>
+
+<div class="tag">A SPECIAL DAY • 22 DECEMBER</div>
+
+<h1>HAPPY<br>BIRTHDAY</h1>
+
+<div class="subtitle">
+ليس مجرد يوم عادي... اليوم عيد ميلاد شخص غالي ❤️
+</div>
+
+<div class="status">
+<div>&gt; Initializing birthday protocol...</div>
+<div>&gt; Loading special person: <span>SAEED</span></div>
+<div>&gt; Friendship status: <span>FOREVER</span></div>
+<div>&gt; Mission: <span>MAKE HIM HAPPY ♥</span></div>
+<div>&gt; System: <span>READY ✓</span></div>
+</div>
+
+<div class="glow">A NEW LEVEL UNLOCKED 👑</div>
+
+<button class="main-btn" onclick="startGift()">
+افتح مفاجأتك يا سعيد 🎁
+</button>
+
+<section class="gift" id="gift">
+
+<div class="gift-icon">🎂</div>
+
+<h2>LEVEL UP, SAEED!</h2>
+
+<p>
+سنة جديدة من النجاح والإبداع والإنجازات.
+<br>
+والجاي بإذن الله أجمل يا غالي ❤️
+</p>
+
+<div class="line"></div>
+
+<div style="color:#c7a4ec;font-size:13px">
+[ A MESSAGE FROM YOUR BROTHER ]
+</div>
+
+<button class="letter-btn" onclick="openLetter()">
+📩 افتح رسالتك الخاصة
+</button>
+
+<div class="letter" id="letter">
+
+<div class="letter-title">إلى أخويا سعيد 🫂♥</div>
+
+<div class="message">عيد ميلاد سعيد ي قلبي وا عقبال 100 سنه يا غالى عليا وربنا اه م بنتكلم كتير بس ربنا وحده اعلم بى معزتك عندى ي غالي ربنا يخليك ليا ي قلبي والله ي ارك ربنا يعلم انا اى الى بقولو عليك قدام صحابي 🙂
+وربنا انا بتباها انى معاى صاحب زيك اقسم بالله بتباها نى انا صاحبك والله ي سعيد انت م صاحبي بس انت اخ ليا وا ربنا يديم اخوتنا ي قلبي وا نفضل ديما اخوان 🫂♥</div>
+
+<div class="signature">
+من اخوڪ 𝑨𝒍𝒐𝒖𝒔𝒉
+</div>
+
+</div>
+</section>
+
+<div class="footer">
+DESIGNED WITH RESPECT & BROTHERHOOD ♥
+<br><br>
+SAEED.exe — VERSION 2026.12
+</div>
+
+</div>
+
+<script>
+
+// STAR BACKGROUND
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+
+let stars=[];
+
+function resize(){
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+ stars=Array.from({length:100},()=>({
+  x:Math.random()*canvas.width,
+  y:Math.random()*canvas.height,
+  r:Math.random()*1.5,
+  a:Math.random()
+ }));
+}
+
+resize();
+window.addEventListener("resize",resize);
+
+function animate(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ stars.forEach(s=>{
+  s.a+=0.015;
+  ctx.beginPath();
+  ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+  ctx.fillStyle=`rgba(200,150,255,${.3+.5*Math.abs(Math.sin(s.a))})`;
+  ctx.fill();
+ });
+
+ requestAnimationFrame(animate);
+}
+animate();
+
+// OPEN GIFT
+function startGift(){
+ const gift=document.getElementById("gift");
+ gift.style.display="block";
+ gift.scrollIntoView({behavior:"smooth",block:"center"});
+ fireworks();
+}
+
+// OPEN LETTER
+function openLetter(){
+ const letter=document.getElementById("letter");
+ letter.style.display="block";
+ letter.scrollIntoView({behavior:"smooth",block:"center"});
+ fireworks();
+}
+
+// PARTICLES
+function fireworks(){
+ const emojis=["✨","💜","⭐","🎉","🎊","♥","👑"];
+
+ for(let i=0;i<45;i++){
+  setTimeout(()=>{
+   const el=document.createElement("div");
+   el.className="heart";
+   el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+   el.style.left=Math.random()*95+"vw";
+   el.style.top=(55+Math.random()*35)+"vh";
+   el.style.fontSize=(15+Math.random()*18)+"px";
+   document.body.appendChild(el);
+   setTimeout(()=>el.remove(),2200);
+  },i*25);
+ }
+}
+
+// LITTLE CLICK EFFECT
+document.addEventListener("click",e=>{
+ if(e.target.tagName==="BUTTON")return;
+
+ const el=document.createElement("div");
+ el.className="heart";
+ el.textContent="✦";
+ el.style.left=e.clientX+"px";
+ el.style.top=e.clientY+"px";
+ el.style.color="#c084fc";
+ document.body.appendChild(el);
+ setTimeout(()=>el.remove(),2000);
+});
+
+</script>
+
+</body>
+</html>
